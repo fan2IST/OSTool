@@ -518,7 +518,7 @@ namespace OSTool
 
         public MainForm()
         {
-            Text = "OSTool · Steam 家庭共享「同时玩」助手  v1.0";
+            Text = "SteamTools++++ · Steam 家庭共享工具  v1.4";
             ClientSize = new Size(920, 660);
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(900, 620);
