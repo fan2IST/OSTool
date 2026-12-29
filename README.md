@@ -62,6 +62,7 @@ docs/              截图
 ## 说明
 
 - 本程序只是 OpenSteamTool 的安装/配置外壳，**没有修改内核行为**
+- 许可：自写代码 **MIT-NC**（可自由使用/修改/分发，**不可商用**，商用需单独授权）；`payload/` 里三个 DLL 仍是上游 **GPL**
 - 内核：[huanyuejue/OpenSteamTool](https://github.com/huanyuejue/OpenSteamTool)（上游 [OpenSteam001/OpenSteamTool](https://github.com/OpenSteam001/OpenSteamTool)），GPL
-- 本仓库自写的部分（`src/Program.cs`、`build.ps1`）用 MIT
+- 本仓库自写的部分（`src/Program.cs`、`build.ps1`）用 **MIT-NC**（MIT + 禁止商业使用），见 [LICENSE](LICENSE)
 - 仅供学习研究，使用后果自负
