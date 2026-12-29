@@ -1,4 +1,5 @@
-MIT License
+MIT License (Non-Commercial) — “MIT-NC”
+========================================
 
 Copyright (c) 2026 fanIST
 
@@ -6,11 +7,23 @@ Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+copies of the Software, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. NON-COMMERCIAL USE ONLY.
+   The rights granted above apply solely to non-commercial use. "Commercial
+   use" means any use primarily intended for or directed toward commercial
+   advantage or monetary compensation, including but not limited to: selling
+   the Software or derivative works, bundling it into a paid product or paid
+   service, paid installation/configuration/support services, or ad-monetized
+   distribution. Commercial use requires a separate written license from the
+   copyright holder.
+
+2. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+3. Attribution. Derivative works and redistributions must keep a visible
+   reference to the original project:
+   https://github.com/fan2IST/OSTool
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -20,4 +33,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-注：payload/ 下的三个 DLL 来自 OpenSteamTool（GPL），版权归其作者。
+--------------------------------------------------------------------------
+关于 payload/ 下的三个 DLL
+--------------------------------------------------------------------------
+payload/dwmapi.dll、payload/xinput1_4.dll、payload/OpenSteamTool.dll
+来自 OpenSteamTool（https://github.com/huanyuejue/OpenSteamTool，
+上游 https://github.com/OpenSteam001/OpenSteamTool），采用 GPL 协议，
+版权归其作者所有，本仓库仅按原样分发，不受上面的 MIT-NC 条款约束。
+
+本仓库自写的部分（src/Program.cs、build.ps1 等）适用上面的 MIT-NC。
