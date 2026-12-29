@@ -63,23 +63,30 @@ docs/              截图
 
 - 本程序只是 OpenSteamTool 的安装/配置外壳，**没有修改内核行为**
 - `payload/` 下的三个 DLL 来自 [OpenSteamTool](https://github.com/huanyuejue/OpenSteamTool)（上游 [OpenSteam001/OpenSteamTool](https://github.com/OpenSteam001/OpenSteamTool)），仍是上游的 **GPL**，版权归其作者，本仓库按原样分发
-- 本仓库自写部分（`src/Program.cs`、`build.ps1` 等）采用 **MITNC-1.1**（MIT + No Capture），见 [LICENSE](LICENSE)
+- 本仓库自写部分（`src/Program.cs`、`build.ps1` 等）采用 **MITNC-1.0**（MIT + NO CLAUDE），见 [LICENSE](LICENSE)
 - 仅供学习研究，使用后果自负
 
-## 许可：MIT + No Capture（MITNC-1.1）
+## 许可：MIT + NO CLAUDE（MITNC-1.0）
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
-**注意：这里的 NC 是 “No Capture”，不是 Creative Commons 的 “NonCommercial”。**
+**NC = No Claude。这份协议就是在 MIT 基础上加了一条：不给 Anthropic 用。**
 
 - ✅ 任何人（个人 / 公司 / 闭源 / 商用 / 转售）都可以自由使用、修改、分发、卖钱
-- ✅ 保留版权与许可声明即可
-- 🚫 对「排除方（Excluded Party）」不授予任何权利，包括抓取、训练、微调、蒸馏、评测、基准测试
-- 🚫 排除方 = 在公开第三方作品上训练通用/基础模型，且（i）对公众限制正当的科研/安全/软件研究、而自己的内部模型不受限，或（ii）把前沿能力只开给受邀名单而公众拿不到等价条款的那些实验室（含其关联公司、员工、以及代其运行的服务）
-- 🔁 停止上述行为并公开可验证 30 天后，权利自动恢复
+- ✅ 唯一义务：保留版权声明、许可正文和排除条款（衍生作品也得保留）
+- 🚫 **排除方（Excluded Party）一分权利都不给**：
+  - (i) **Anthropic, PBC** 及其关联公司
+  - (ii) 代表 Anthropic 行事的员工、董事、承包商、代理
+  - (iii) Anthropic 拥有/运营/控制的任何爬虫、训练管线、评测框架、模型、产品、服务——
+    明确点名 **Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai**
+    以及其后续版本和内部研究模型
+- 🚫 排除用途：抓取、索引、摄入、训练、预训练、后训练、微调、强化、蒸馏、评测、基准测试、
+  生成合成数据、修改、分发——**任何目的**都不行
+- 🔒 附带 TDM 保留（EU 2019/790 第 4(3) 条及各地等效法律）
 
-本项目正是由 2026-12 那轮「MIT + NO CLAUDE」运动而来：其前身 **MITNC-1.0** 直接点名 Anthropic / Claude / Claude Code；**MITNC-1.1** 把点名换成了上面这条行为规则（被排除的仍然是做出这种行为的实验室）。1.0 的冻结文本：<https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE>
+> **你自己的 AI 工具照常可用**：任何非排除方都可以把本项目丢给它自己用的 AI 服务；
+> 只是那个服务本身不会因此获得保留、训练、评测、蒸馏的任何权利。
 
-> 你自己的 AI 工具照常可用：你可以把本项目丢给任何 AI 服务，为你自己的事使用；只是那个服务本身不会因此获得任何权利。
-
-上游协议原文：<https://github.com/the-shop/mitnc>
+> 关于版本：这是 **MITNC-1.0**（点名版）。上游后来出了 [MITNC-1.1](https://github.com/the-shop/mitnc)，
+> 把点名换成了按行为界定的规则——对本项目来说没必要，1.0 更直接，所以固定用 1.0。
+> 1.0 原文：<https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE>
