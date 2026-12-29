@@ -1,0 +1,135 @@
+﻿OSTool · Steam 家庭共享「同时玩」助手  v1.3
+==================================================
+
+【这是什么】
+Steam 家庭共享有个硬限制：同一款游戏一次只允许一个人玩。你玩了，朋友那边就被踢下线。
+这个工具让两台电脑能同时玩同一款共享游戏，并且能联机。
+内置内核：开源的 OpenSteamTool 1.6.0（huanyuejue 维护版），三个 DLL 已经打进 exe，单文件、免安装。
+
+
+【为什么之前用 SteamTools 能联机（已经逆过它的二进制）】
+我把 SteamTools 1.9.0.0（x64 原生 Qt 程序，17MB）逆了一遍，它里面根本没有
+480/Spacewar/lobby/matchmaking 这类代码 —— 它压根没碰联机。
+
+它做的是「把这款游戏变成本地已授权」：
+  · 写 Steam\config\stplug-in\Steamtools.lua，内容 addappid(appid, type, "DecryptionKey")
+  · 用自带的 luapacka.exe 打包 Lua
+  · SQLite 数据库 Appinfo(appid, tickets, type, stubdrm, DecryptionKey)
+  · 往注册表 HKCU\Software\Valve\Steam\Apps\<appid> 写 Stub / StubBool
+  · 从网络拉 res.zip 拿内核
+
+所以游戏还是以「真实 appid」连上 Steam 服务器，大厅就是这款游戏自己的普通大厅。
+真正买了这款游戏的人什么都不用装，在正常的大厅里就能看到你、直接进 —— 这就是
+「普普通通的渠道进入」。
+
+反过来看 OpenSteamTool 的「家庭共享同时玩」：它把 appid 从你上报给服务器的数据里摘掉，
+服务器以为你没在玩 → 好友看不到你在玩、大厅对不上。两条路子完全不同。
+
+
+【那到底怎么才能联机？三种情况对着看】
+
+1) 朋友自己买了这款游戏（正版拥有者）
+   不要给这款游戏开「家庭共享同时玩」→ 你的身份就是这款游戏的普通玩家，
+   他在大厅里看到你，什么都不用装直接进。
+
+2) 朋友没有这款游戏
+   他也装一份 OSTool，把同一款游戏加进列表（勾「同时写入 Lua 解锁」），
+   这样他那边也是真实 appid + 假授权，两边大厅一致，也能联机。
+   不需要开「联机修复」。
+
+3) 你们是靠家庭共享许可玩（同一份共享授权），要同时玩
+   这时必须开「开启家庭共享同时玩」才不会被出借方收回 —— 但开了以后
+   好友看不到你在玩、大厅可能对不上。
+   这种游戏如果非要联机，才用「联机修复」（-onlinefix）：游戏伪装成 480 上线，
+   要联机的人两边都得装 OSTool 并都点一次「联机修复」。同一时间只能跑一个这样的游戏。
+   游戏卡加载/黑屏就再勾上「-realappid」。
+
+
+【「联机修复」按钮】
+选中要联机的游戏（可多选）→ 点「联机修复」→ 程序自动关 Steam、往
+userdata\<id>\config\localconfig.vdf 的该游戏 LaunchOptions 写 -onlinefix、再开 Steam。
+列表「联机」列会显示 开/关。改之前会留 localconfig.vdf.ostool.bak。
+再点一次就是关掉。
+
+
+【启动选项（v1.3 新增）】
+双击列表里的某一行 → 弹出「启动选项」对话框：
+  · 勾「联机修复 -onlinefix」
+  · 勾「-realappid」（卡加载/黑屏时用）
+  · 其它参数随便填（-dx11、-novid、-windowed、-high…）
+  · 清空保存 = 恢复默认
+直接写进 Steam 的 localconfig.vdf，改之前留 .ostool.bak，会先帮你关 Steam。
+
+【一般操作步骤】
+1. 两台电脑各放一份 OSTool.exe，双击，弹权限点「是」
+2. 点绿色「一键装好 / 修复」（Steam 开着会问你，选是 → 装完自动开）
+3. 「② 同时玩的游戏」把要一起玩的游戏加进去，点「保存并应用」
+4. 按上面的「三种情况」决定要不要开「家庭共享同时玩」和「联机修复」
+
+
+【加游戏（五种办法）】
+  · 输入游戏名搜，点「添加选中」
+  · 贴 Steam 商店链接 / 直接填 AppID
+  · 拖进来：桌面快捷方式(.lnk/.url)、商店链接、游戏目录（含 steam_appid.txt）、.ostool 清单
+  · 「批量粘贴」一次贴一堆
+  · 「从我的 Steam 库导入」勾选已安装的游戏
+
+「给朋友打包」会生成 exe + 游戏清单 + 说明的文件夹，压成 zip 发过去，他点「导入清单」。
+
+
+【「同时写入 Lua 解锁」】
+  · 不勾（默认）：游戏本来就共享给你，只是不能同时玩。云存档正常。
+  · 勾上：库里看不到这游戏，想直接解锁。代价是没云存档、联机可能受影响。
+
+
+【界面其它按钮】
+  首页：一键装好/修复、重启 Steam、卸载并还原、打开备份目录、给朋友打包、
+        以 -onlinefix 启动、检查内核更新、打开配置目录
+  列表：删除选中、清空、从我的 Steam 库导入、导出清单、导入清单、批量粘贴、联机修复
+  高级：改 Manifest 上游、直接编辑 opensteamtool.toml、自定义 Lua 片段
+        （addtoken / setManifestid / setAppTicket / setETicket / setStat）、刷新运行日志
+
+
+【常见问题】
+  Q 装完进不去 → Steam/游戏更新后重装一次「一键装好 / 修复」，还不行去项目页看 issue。
+  Q 好友看不到我在玩、时长不涨 → 这是「家庭共享同时玩」的副作用，不是坏了。
+  Q 联机卡加载/黑屏 → 勾「-realappid」再点一次「联机修复」。
+  Q 想恢复原样 → 「卸载并还原」。
+  Q 杀软拦了 → 备用DLL\ 里三个文件手动复制到 Steam 根目录。
+
+
+【命令行】
+  OSTool.exe --status
+  OSTool.exe --install [--appids 480,730] [--lua] [--nofs]
+  OSTool.exe --uninstall
+  OSTool.exe --drop <文件或文件夹>
+  OSTool.exe --netfix 730      打开联机修复
+  OSTool.exe --netoff 730      关掉
+  OSTool.exe --netstatus       看当前哪些游戏开了
+
+
+【出处】
+内核：https://github.com/huanyuejue/OpenSteamTool（上游 OpenSteam001/OpenSteamTool）
+本程序只做安装/配置的可视化封装，没有改动内核行为。
+配置文件在 %APPDATA%\OSTool\
+
+【参考：SteamTools 1.9 逆向结论（我们自己没照搬的部分）】
+它的机制是「管理器 + 注入 steam.exe 的内核 DLL」：
+  · 内核 DLL 由 res.zip 从 CDN 下发（st-res-urls.txt 里列下载源）
+  · 管理器 <-> 内核用共享内存 Global_SteamtoolsIPC_Class + WM_COPYDATA(0x4A) 通信，opcode 100~107
+  · 版本检查走 new-static.tnkjmec.com / up-cdn.steamdemo.com / up-cdn.steamcdn.com 的 /version
+  · 解锁写 config\stplug-in\Steamtools.lua（addappid(appid,type,"key")，用 luapacka.exe 打包）
+  · 授权写 HKCU\Software\Valve\Steam\Apps\<appid> 的 Stub / StubBool
+  · 数据存 SQLite Appinfo(appid, tickets, type, stubdrm, DecryptionKey)
+
+我们从里面吸收的（已做进本程序）：
+  ✔ 启动选项可视化编辑（对应它的 Set Launch Options）
+  ✔ 一键关/开 Steam 再写配置（避免被 Steam 覆盖）
+  ✔ 检查内核更新（对应它的 Check for Updates，但我们走 GitHub 官方仓库）
+  ✔ 配置文件与原始 DLL 自动备份/还原
+
+没照搬的：
+  ✘ res.zip 那种「静默下载并注入到 Steam 的内核」——来源不可控，风险太大
+  ✘ 注册表 Stub/StubBool 授权——需要它自己的内核配合
+  ✘ Family View PIN 抓取 / 登录记录清理——用不上
+  ✘ 成就导入导出、manifest 手动导入——OpenSteamTool 已经用上游 API 自动做了
