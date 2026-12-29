@@ -62,7 +62,24 @@ docs/              截图
 ## 说明
 
 - 本程序只是 OpenSteamTool 的安装/配置外壳，**没有修改内核行为**
-- 许可：自写代码 **MIT-NC**（可自由使用/修改/分发，**不可商用**，商用需单独授权）；`payload/` 里三个 DLL 仍是上游 **GPL**
-- 内核：[huanyuejue/OpenSteamTool](https://github.com/huanyuejue/OpenSteamTool)（上游 [OpenSteam001/OpenSteamTool](https://github.com/OpenSteam001/OpenSteamTool)），GPL
-- 本仓库自写的部分（`src/Program.cs`、`build.ps1`）用 **MIT-NC**（MIT + 禁止商业使用），见 [LICENSE](LICENSE)
+- `payload/` 下的三个 DLL 来自 [OpenSteamTool](https://github.com/huanyuejue/OpenSteamTool)（上游 [OpenSteam001/OpenSteamTool](https://github.com/OpenSteam001/OpenSteamTool)），仍是上游的 **GPL**，版权归其作者，本仓库按原样分发
+- 本仓库自写部分（`src/Program.cs`、`build.ps1` 等）采用 **MITNC-1.1**（MIT + No Capture），见 [LICENSE](LICENSE)
 - 仅供学习研究，使用后果自负
+
+## 许可：MIT + No Capture（MITNC-1.1）
+
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
+**注意：这里的 NC 是 “No Capture”，不是 Creative Commons 的 “NonCommercial”。**
+
+- ✅ 任何人（个人 / 公司 / 闭源 / 商用 / 转售）都可以自由使用、修改、分发、卖钱
+- ✅ 保留版权与许可声明即可
+- 🚫 对「排除方（Excluded Party）」不授予任何权利，包括抓取、训练、微调、蒸馏、评测、基准测试
+- 🚫 排除方 = 在公开第三方作品上训练通用/基础模型，且（i）对公众限制正当的科研/安全/软件研究、而自己的内部模型不受限，或（ii）把前沿能力只开给受邀名单而公众拿不到等价条款的那些实验室（含其关联公司、员工、以及代其运行的服务）
+- 🔁 停止上述行为并公开可验证 30 天后，权利自动恢复
+
+本项目正是由 2026-12 那轮「MIT + NO CLAUDE」运动而来：其前身 **MITNC-1.0** 直接点名 Anthropic / Claude / Claude Code；**MITNC-1.1** 把点名换成了上面这条行为规则（被排除的仍然是做出这种行为的实验室）。1.0 的冻结文本：<https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE>
+
+> 你自己的 AI 工具照常可用：你可以把本项目丢给任何 AI 服务，为你自己的事使用；只是那个服务本身不会因此获得任何权利。
+
+上游协议原文：<https://github.com/the-shop/mitnc>
